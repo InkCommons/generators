@@ -251,6 +251,17 @@ try {
   });
   await ctx.setOffline(true);
   await page.reload();
+  const notices = await page.evaluate(async () => {
+    const link = document.querySelector("footer a");
+    const response = await fetch(link.href);
+    if (!response.ok) throw new Error("Offline notices missing");
+    return response.text();
+  });
+  assert.match(notices, /generators\/commit\/[a-f0-9]{40}/);
+  assert.match(notices, /inkcommons-gen-wasm \d/);
+  assert.match(notices, /serde \d/);
+  assert.match(notices, /UNICODE LICENSE V3/i);
+  assert.match(notices, /SIL OPEN FONT LICENSE/i);
   await page.waitForSelector("math");
   await page.click("#go");
   await page.waitForSelector("#go:enabled");

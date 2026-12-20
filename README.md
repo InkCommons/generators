@@ -80,3 +80,16 @@ Use one host per concurrent request. `cancel()` also releases idle worker resour
 For optional hybrid text selection, call `chooseTextLocally(records, localRuntime, signal)`. Supply a trusted on-device runtime with the `LocalLanguageModel` interface in [api.ts](playground/api.ts). The adapter checks availability, creates a session only on demand and accepts only a candidate index. Store the selected reference to reproduce the choice. The model's ranking has no determinism guarantee. The playground never invokes it.
 
 [JSON Schema](schema/icg-v1.schema.json) describes one record. Keep the exact Git revision alongside exports. `icg/1` identifies the interchange and grammar generation, while a revision fixes the precise sampling and presentation implementation. The release includes the STIX Two Math font under its [SIL Open Font License](playground/vendor/OFL.txt).
+
+## Licensing
+
+The six Rust crates, browser code and project scripts are available under the
+[MIT license](LICENSE). STIX Two Math retains its [SIL Open Font License](playground/vendor/OFL.txt).
+Keep `LICENSE`, `OFL.txt` and `THIRD_PARTY_NOTICES.txt` with the static distribution.
+
+Build a release from a clean checkout. The build obtains its full revision
+from Git. For a verified source archive without Git metadata, set
+`GENERATORS_COMMIT` to the corresponding full commit SHA. Run
+`node scripts/notices.mjs` to regenerate the Wasm notices independently
+with Cargo and the locked sources available. The script includes build
+dependencies and stops on unreviewed license expressions.

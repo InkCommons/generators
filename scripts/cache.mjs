@@ -10,6 +10,9 @@ const files = [
   "display.js",
   "app.js",
   "STIXTwoMath-Regular.woff2",
+  "LICENSE",
+  "OFL.txt",
+  "THIRD_PARTY_NOTICES.txt",
 ];
 const hash = createHash("sha256");
 for (const f of files) hash.update(f).update(await readFile("dist/" + f));

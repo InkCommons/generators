@@ -287,10 +287,14 @@ pre {
   overflow-wrap: anywhere;
 }
 footer {
+  flex-wrap: wrap;
   justify-content: space-between;
   border-top: 1px solid var(--line);
   padding: 16px 0;
   margin-top: 34px;
+}
+footer a {
+  color: var(--accent);
 }
 @media (max-width: 850px) {
   .workspace {
