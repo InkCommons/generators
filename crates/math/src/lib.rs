@@ -4,9 +4,11 @@ use inkcommons_gen_core::*;
 use serde::{Deserialize, Serialize};
 mod check;
 mod grammar;
+mod layout;
 mod render;
 pub use check::{check, identity, validate};
 pub use grammar::Math;
+pub use layout::symlg;
 pub use render::render;
 /// SI order kg, m, s, A, K, mol, cd.
 pub type Dimensions = [i8; 7];

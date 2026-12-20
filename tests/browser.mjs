@@ -246,6 +246,20 @@ try {
       .length,
     2,
   );
+  const graphDownload = page.waitForEvent("download");
+  await page.click("#symlg");
+  const zipped = await graphDownload;
+  assert.ok(zipped.suggestedFilename().endsWith(".zip"));
+  const nativeZip = execFileSync(
+    "target/release/inkcommons-gen-cli",
+    ["symlg-zip"],
+    { input: await readFile(await (await download).path()) },
+  );
+  assert.deepEqual(await readFile(await zipped.path()), nativeZip);
+  await page.selectOption("#domain", "natural-language");
+  await page.click("#go");
+  await page.waitForSelector("#go:enabled");
+  assert.ok(await page.isHidden("#symlg"));
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -254,6 +268,19 @@ try {
   await page.waitForSelector("math");
   await page.click("#go");
   await page.waitForSelector("#go:enabled");
+  await page.click("#select");
+  const lgDownload = page.waitForEvent("download");
+  await page.click("#symlg");
+  const single = await lgDownload;
+  assert.match(single.suggestedFilename(), /^[a-f0-9]{64}-0-0[.]lg$/);
+  const graph = await readFile(await single.path(), "utf8");
+  assert.ok(graph.includes("O, s0, "));
+  assert.ok(
+    graph
+      .split("\n")
+      .filter((l) => l.startsWith("O,"))
+      .every((l) => l.split(",").length === 4),
+  );
   assert.deepEqual(errors, []);
   const sizes = await Promise.all(
     (await readdir("dist"))

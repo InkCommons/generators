@@ -14,6 +14,10 @@ mod bindings {
         serde_json::to_string(&batch).map_err(|e| e.to_string())
     }
     #[wasm_bindgen]
+    pub fn symlg(lines: &str, archive: bool) -> Result<Vec<u8>, String> {
+        bridge::symlg(lines, archive)
+    }
+    #[wasm_bindgen]
     pub fn replay(lines: &str) -> Result<String, String> {
         bridge::jsonl(&bridge::verify(lines)?)
     }

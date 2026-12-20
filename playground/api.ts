@@ -95,7 +95,7 @@ export class Generators {
     this.reject = undefined;
   }
   private request<T>(
-    op: "generate" | "replay",
+    op: "generate" | "replay" | "symlg" | "symlg-zip",
     input: string,
     progress?: (n: number) => void,
   ): Promise<T> {
@@ -136,6 +136,19 @@ export class Generators {
   async validate(lines: string) {
     await this.replay(lines);
     return true;
+  }
+  /** A verified single layout or a ZIP with one layout per selected record. */
+  async exportSymLG(records: Reference[]) {
+    const archive = records.length > 1;
+    const input = this.export(records);
+    const name = archive
+      ? "layouts-" + records[0].config.seed + ".zip"
+      : records[0].id + ".lg";
+    const bytes = await this.request<Uint8Array<ArrayBuffer>>(
+      archive ? "symlg-zip" : "symlg",
+      input,
+    );
+    return { name, bytes };
   }
   export(records: Reference[]) {
     if (!records.length) throw Error("Empty selection");

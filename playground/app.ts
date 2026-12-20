@@ -160,7 +160,11 @@ function draw() {
   field("prev").disabled = !index && !member;
   field("next").disabled =
     index === groups.length - 1 && (!single || member === 1);
-  field("download").disabled = !selection().length;
+  const size = selection().length;
+  field("download").disabled = !size;
+  el("symlg").hidden = !r.view.mathml;
+  field("symlg").disabled = !size;
+  el("symlg").textContent = size > 1 ? "SymLG ZIP ↓" : "SymLG ↓";
   el("skip").textContent = skipped.has(p) ? "Restore" : "Skip";
   el("advance").hidden =
     r.config.strategy !== "progressive" || r.target_band === 5;
@@ -280,14 +284,43 @@ el("copy").onclick = async () => {
       "Clipboard unavailable. The reference is in Developer view.";
   }
 };
-el("download").onclick = () => {
+function download(blob: Blob, name: string) {
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(
-    new Blob([host.export(selection())], { type: "application/x-ndjson" }),
-  );
-  link.download = "prompts-" + current()[0].config.seed + ".jsonl";
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+el("download").onclick = () =>
+  download(
+    new Blob([host.export(selection())], { type: "application/x-ndjson" }),
+    "prompts-" + current()[0].config.seed + ".jsonl",
+  );
+el("symlg").onclick = async () => {
+  if (busy) return;
+  busy = true;
+  field("go").disabled = true;
+  field("symlg").disabled = true;
+  el("cancel").hidden = false;
+  try {
+    const { name, bytes } = await host.exportSymLG(selection());
+    download(
+      new Blob([bytes], {
+        type: name.endsWith(".zip")
+          ? "application/zip"
+          : "text/plain;charset=utf-8",
+      }),
+      name,
+    );
+    el("error").textContent = batch.report.exhaustion || "";
+  } catch (e) {
+    el("error").textContent = String(e);
+  } finally {
+    busy = false;
+    el("cancel").hidden = true;
+    field("go").disabled = false;
+    field("symlg").disabled = !selection().length;
+  }
 };
 document.addEventListener("keydown", (e) => {
   if (
