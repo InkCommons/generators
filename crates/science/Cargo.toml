@@ -1,0 +1,12 @@
+[package]
+name = "inkcommons-gen-science"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+inkcommons-gen-core.workspace = true
+inkcommons-gen-math.workspace = true

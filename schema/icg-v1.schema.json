@@ -1,0 +1,908 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "InkCommons icg/1 reference",
+  "definitions": {
+    "expr": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "Int": {
+              "type": "integer",
+              "minimum": -9999,
+              "maximum": 9999
+            }
+          },
+          "required": [
+            "Int"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Rat": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "integer",
+                  "minimum": -9999,
+                  "maximum": 9999
+                },
+                {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 9999
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Rat"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Var": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "string"
+                },
+                {
+                  "oneOf": [
+                    {
+                      "enum": [
+                        "Real",
+                        "Positive",
+                        "NonNegative"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Quantity": {
+                          "type": "object",
+                          "properties": {
+                            "dimensions": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "minimum": -128,
+                                "maximum": 127
+                              },
+                              "minItems": 7,
+                              "maxItems": 7
+                            },
+                            "unit": {
+                              "type": "string"
+                            },
+                            "sign": {
+                              "enum": [
+                                "Real",
+                                "Positive",
+                                "NonNegative"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "dimensions",
+                            "unit",
+                            "sign"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "Quantity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Var"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Bound": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          },
+          "required": [
+            "Bound"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Index": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Sum": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 12
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "Sum"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Eq": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/expr"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Eq"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Lt": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/expr"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Lt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Le": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/expr"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Le"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Add": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/expr"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Add"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Mul": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/expr"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Mul"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Div": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/expr"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Div"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Pow": {
+              "type": "array",
+              "items": [
+                {
+                  "$ref": "#/definitions/expr"
+                },
+                {
+                  "$ref": "#/definitions/expr"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "Pow"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Neg": {
+              "$ref": "#/definitions/expr"
+            }
+          },
+          "required": [
+            "Neg"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Sin": {
+              "$ref": "#/definitions/expr"
+            }
+          },
+          "required": [
+            "Sin"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Cos": {
+              "$ref": "#/definitions/expr"
+            }
+          },
+          "required": [
+            "Cos"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Log": {
+              "$ref": "#/definitions/expr"
+            }
+          },
+          "required": [
+            "Log"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Sqrt": {
+              "$ref": "#/definitions/expr"
+            }
+          },
+          "required": [
+            "Sqrt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Transfer": {
+              "$ref": "#/definitions/expr"
+            }
+          },
+          "required": [
+            "Transfer"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "icg/1"
+        },
+        "seed": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "domain": {
+          "enum": [
+            "mathematics",
+            "scientific",
+            "physics",
+            "engineering",
+            "natural-language"
+          ]
+        },
+        "strategy": {
+          "enum": [
+            "random",
+            "balanced",
+            "coverage",
+            "progressive",
+            "adversarial"
+          ]
+        },
+        "engine": {
+          "enum": [
+            "probabilistic-grammar",
+            "constraint-based"
+          ]
+        },
+        "language": {
+          "enum": [
+            "fr",
+            "en"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "expression",
+            "open",
+            "identity",
+            "evaluated",
+            "model"
+          ]
+        },
+        "notation": {
+          "enum": [
+            "inline",
+            "stacked"
+          ]
+        },
+        "topic": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "per_band": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "digits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "exponent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512
+        },
+        "pattern_cap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "pool": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "families": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "goals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        }
+      },
+      "required": [
+        "version",
+        "seed",
+        "domain",
+        "strategy",
+        "engine",
+        "language",
+        "mode",
+        "notation",
+        "topic",
+        "count",
+        "per_band",
+        "level",
+        "depth",
+        "nodes",
+        "digits",
+        "exponent",
+        "attempts",
+        "width",
+        "pattern_cap",
+        "pool",
+        "weights",
+        "families",
+        "goals"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}-[0-9]+-[01]$"
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 499
+    },
+    "config": {
+      "$ref": "#/definitions/config"
+    },
+    "family": {
+      "type": "string"
+    },
+    "target_band": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "pair": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "class": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "id",
+            "class",
+            "path",
+            "order"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "ast": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/expr"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "object",
+                  "properties": {
+                    "stem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "plural": {
+                      "type": "boolean"
+                    },
+                    "adj": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "stem",
+                    "plural",
+                    "adj"
+                  ],
+                  "additionalProperties": false
+                },
+                "verb": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "object": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "stem": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "plural": {
+                          "type": "boolean"
+                        },
+                        "adj": {
+                          "oneOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "stem",
+                        "plural",
+                        "adj"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "place": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    }
+                  ]
+                },
+                "time": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    }
+                  ]
+                },
+                "emphatic": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "subject",
+                "verb",
+                "object",
+                "place",
+                "time",
+                "emphatic"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "expression",
+            "identity",
+            "open",
+            "evaluated",
+            "dimensional",
+            "model",
+            "text"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ast",
+        "kind",
+        "rules",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "latex": {
+          "type": "string"
+        },
+        "mathml": {
+          "type": "string"
+        },
+        "plain": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "structural_key": {
+          "type": "string"
+        },
+        "pattern_key": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "spatial": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "scripts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "bounds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "fractions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "band": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "latex",
+        "mathml",
+        "plain",
+        "assumptions",
+        "features",
+        "structural_key",
+        "pattern_key",
+        "nodes",
+        "depth",
+        "spatial",
+        "scripts",
+        "bounds",
+        "width",
+        "fractions",
+        "score",
+        "band"
+      ],
+      "additionalProperties": false
+    },
+    "presentation_key": {
+      "type": "string"
+    },
+    "gained": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "position",
+    "config",
+    "family",
+    "target_band",
+    "explanation",
+    "pair",
+    "prompt",
+    "view",
+    "presentation_key",
+    "gained"
+  ],
+  "additionalProperties": false
+}

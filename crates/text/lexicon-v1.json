@@ -1,0 +1,17 @@
+{
+"fr":{
+ "nouns":[["chat","chats","m"],["pie","pies","f"],["chèvre","chèvres","f"],["hérisson","hérissons","m"],["lapin","lapins","m"],["souris","souris","f"],["écureuil","écureuils","m"],["abeille","abeilles","f"]],
+ "adjectives":[["doré","dorée"],["curieux","curieuse"],["gris","grise"],["calme","calme"],["agile","agile"]],
+ "motion":[["avance","avancent"],["marche","marchent"],["tourne","tournent"],["passe","passent"]],
+ "observation":[["regarde","regardent"],["observe","observent"],["suit","suivent"],["cherche","cherchent"]],
+ "places":["près du pré","sous le chêne","près de la haie","dans le jardin","sur le chemin"],
+ "times":["Ce matin","À midi","Le soir","À l’aube","En été"]
+},
+"en":{
+ "nouns":[["cat","cats","n"],["magpie","magpies","n"],["goat","goats","n"],["hedgehog","hedgehogs","n"],["rabbit","rabbits","n"],["mouse","mice","n"],["squirrel","squirrels","n"],["bee","bees","n"]],
+ "adjectives":[["golden","golden"],["curious","curious"],["grey","grey"],["quiet","quiet"],["quick","quick"]],
+ "motion":[["moves","move"],["walks","walk"],["turns","turn"],["passes","pass"]],
+ "observation":[["watches","watch"],["observes","observe"],["follows","follow"],["seeks","seek"]],
+ "places":["near the meadow","under the oak","near the hedge","in the garden","on the path"],
+ "times":["This morning","At noon","At night","At dawn","In summer"]
+}}

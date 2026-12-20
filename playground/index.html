@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'self'"
+    />
+    <link rel="icon" href="data:," />
+    <title>Practice sheets · InkCommons</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 42" width="38" aria-hidden="true">
+          <path fill="currentColor" d="M37 3Q4 6 6 32L18 17 9 35Q30 34 37 3" />
+          <path
+            stroke="currentColor"
+            stroke-width="2"
+            d="M4 39Q14 19 29 10"
+          /></svg
+        >InkCommons
+      </div>
+      <span class="division">Generators</span
+      ><span id="status">Local session</span>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Practice sheets</h1>
+        <p>Generate a reference, then copy it by hand.</p>
+      </div>
+      <div class="workspace">
+        <form id="settings">
+          <h2>Session</h2>
+          <label
+            >Domain<select id="domain">
+              <option value="mathematics">Mathematics</option>
+              <option value="scientific">All sciences</option>
+              <option value="physics">Physics</option>
+              <option value="engineering">Engineering</option>
+              <option value="natural-language">Language</option>
+            </select></label
+          >
+          <label>Strategy<select id="strategy"></select></label>
+          <label>Topic<select id="topic"></select></label>
+          <label>Prompt<select id="mode"></select></label>
+          <label hidden
+            >Language<select id="language">
+              <option value="fr">French</option>
+              <option value="en">English</option>
+            </select></label
+          >
+          <div class="split">
+            <label
+              >Level<select id="level">
+                <option>1</option>
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select></label
+            >
+            <label
+              ><span id="quantity">Prompts</span
+              ><input
+                id="count"
+                type="number"
+                min="1"
+                max="500"
+                required
+                value="15"
+            /></label>
+          </div>
+          <label
+            >Seed<span class="seed"
+              ><input
+                id="seed"
+                inputmode="numeric"
+                pattern="[0-9]{1,20}"
+                required
+                value="314159"
+              /><button
+                type="button"
+                id="shuffle"
+                title="New seed"
+                aria-label="New seed"
+              >
+                ⤨
+              </button></span
+            ></label
+          >
+          <label hidden
+            >Prompts per level<input
+              type="number"
+              id="per_band"
+              min="1"
+              max="500"
+              value="3"
+          /></label>
+          <label hidden
+            >Candidate pool<input
+              id="pool"
+              type="number"
+              min="1"
+              max="32"
+              value="8"
+          /></label>
+          <details>
+            <summary>More options</summary>
+            <label
+              >Engine<select id="engine">
+                <option value="probabilistic-grammar">Grammar</option>
+                <option value="constraint-based">Feature constraints</option>
+              </select></label
+            >
+            <label
+              >Fractions<select id="notation">
+                <option value="stacked">Stacked</option>
+                <option value="inline">Inline</option>
+              </select></label
+            >
+            <label
+              >Pattern limit<input
+                type="number"
+                id="pattern_cap"
+                min="1"
+                max="500"
+                value="500"
+            /></label>
+            <label
+              >Family weights (JSON)<input id="families" value="{}"
+            /></label>
+            <label hidden
+              ><span id="goalTitle">Coverage weights (JSON)</span
+              ><input id="goals"
+            /></label>
+          </details>
+          <button id="go" class="primary">Generate session</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+          <progress hidden id="progress"></progress>
+        </form>
+        <section class="viewer">
+          <div id="error" role="alert"></div>
+          <div class="paper" inert>
+            <div class="meta">
+              <span id="kind"></span><span id="pos"></span>
+            </div>
+            <div id="stage" aria-live="polite"></div>
+            <div id="assumptions"></div>
+            <div class="controls">
+              <button id="prev" aria-label="Previous">←</button
+              ><button id="next" class="ink">Next →</button
+              ><button id="skip">Skip</button
+              ><button id="replay">Replay</button>
+              <button id="advance" hidden>Level up</button
+              ><button id="toggle" hidden>One at a time</button
+              ><button id="select" aria-pressed="false">☆ Select</button>
+            </div>
+          </div>
+          <div class="bar">
+            <span id="selection"></span
+            ><button id="copy" disabled>Copy LaTeX</button
+            ><button id="download" disabled>Download JSONL ↓</button>
+          </div>
+          <details class="info">
+            <summary>Coverage <span id="metrics"></span></summary>
+            <p>
+              Each new session resets coverage. Pending targets appeared in
+              other candidates.
+            </p>
+            <pre id="report"></pre>
+          </details>
+          <details class="info">
+            <summary>Developer view</summary>
+            <pre id="developer"></pre>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer>
+      InkCommons <span>Generated locally · No handwriting collected</span>
+    </footer>
+  </body>
+</html>
