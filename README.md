@@ -4,6 +4,8 @@ Generate a reference to copy by hand, inspect its construction and export a repl
 
 [Short recording](examples/playground.mp4) · [Sample sheet](examples/gallery.html) · [500 references](examples/references.jsonl) · [Exact configurations](examples/replay.json) · [Design](docs/design.md) · [Verification](docs/verification.md)
 
+[Export SymLG](docs/symlg.md) to preserve the intended layout before writing. Select one reference for a standalone .lg file or multiple references for a ZIP. This leaves the JSONL replay format unchanged.
+
 ![A matched pair in the playground](examples/screens/adversarial.png)
 
 ## Run locally

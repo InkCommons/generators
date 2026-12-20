@@ -84,3 +84,39 @@ pub fn verify(input: &str) -> Result<Vec<Record>> {
     }
     Ok(output)
 }
+
+/// Export verified layouts atomically. Use a single LG file for one reference
+/// or a stored ZIP for a selection. File names use replay-verified IDs only.
+pub fn symlg(input: &str, archive: bool) -> Result<Vec<u8>> {
+    use inkcommons_gen_math::{Expr, symlg as layout};
+    use std::collections::BTreeSet;
+    use std::io::{Cursor, Write};
+    use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
+    let records = verify(input)?;
+    if !archive && records.len() != 1 {
+        return Err("expected one reference, use symlg-zip for a batch".into());
+    }
+    let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
+    let mut ids = BTreeSet::new();
+    for r in records {
+        let id = r.id;
+        if !ids.insert(id.clone()) {
+            return Err(format!("duplicate reference {id}"));
+        }
+        if r.config.domain == "natural-language" {
+            return Err(format!("{id}: text has no mathematical layout"));
+        }
+        let expr: Expr = serde_json::from_value(r.prompt.ast).map_err(|e| e.to_string())?;
+        let graph = layout(&expr, &r.config.notation).map_err(|e| format!("{id}: {e}"))?;
+        let contents = format!("# prompt-id {id}\n{graph}");
+        if !archive {
+            return Ok(contents.into_bytes());
+        }
+        let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
+        zip.start_file(format!("{id}.lg"), options)
+            .map_err(|e| e.to_string())?;
+        zip.write_all(contents.as_bytes())
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(zip.finish().map_err(|e| e.to_string())?.into_inner())
+}

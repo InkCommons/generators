@@ -7,10 +7,10 @@ publish.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+roxmltree = "=0.21.1"
 serde.workspace = true
 serde_json.workspace = true
 inkcommons-gen-core.workspace = true
 
 [dev-dependencies]
-roxmltree="=0.21.1"
 proptest={version="=1.12.0",default-features=false,features=["std"]}

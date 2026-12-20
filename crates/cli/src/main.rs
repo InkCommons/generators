@@ -13,15 +13,19 @@ fn run() -> Result<(), String> {
     let op = std::env::args().nth(1).unwrap_or_default();
     if !matches!(
         op.as_str(),
-        "batch" | "generate" | "coverage" | "validate" | "replay"
+        "batch" | "generate" | "coverage" | "validate" | "replay" | "symlg" | "symlg-zip"
     ) {
-        return Err("Usage: inkcommons-gen-cli generate|batch|coverage < config.json OR validate|replay < prompts.jsonl".into());
+        return Err("Usage: inkcommons-gen-cli generate|batch|coverage < config.json OR validate|replay|symlg|symlg-zip < prompts.jsonl".into());
     }
     let mut s = String::new();
     io::stdin()
         .take(64 * 1024 * 1024 + 1)
         .read_to_string(&mut s)
         .map_err(|e| e.to_string())?;
+    if matches!(op.as_str(), "symlg" | "symlg-zip") {
+        let data = bridge::symlg(&s, op == "symlg-zip")?;
+        return io::stdout().write_all(&data).map_err(|e| e.to_string());
+    }
     let out = match op.as_str() {
         "validate" => format!("{} valid records\n", bridge::verify(&s)?.len()),
         "replay" => bridge::jsonl(&bridge::verify(&s)?)?,

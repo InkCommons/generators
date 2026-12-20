@@ -81,7 +81,7 @@ for (const key of [...keys].sort()) {
   ];
   if (!licenses.includes(p.license) && !dualUnicode)
     throw Error("Review license: " + key + " " + p.license);
-  const file = ["generic-array", "slab"].includes(p.name)
+  const file = ["generic-array", "slab", "zip"].includes(p.name)
     ? "LICENSE"
     : "LICENSE-MIT";
   const mit = text(join(root, file));

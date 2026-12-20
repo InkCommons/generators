@@ -246,6 +246,20 @@ try {
       .length,
     2,
   );
+  const graphDownload = page.waitForEvent("download");
+  await page.click("#symlg");
+  const zipped = await graphDownload;
+  assert.ok(zipped.suggestedFilename().endsWith(".zip"));
+  const nativeZip = execFileSync(
+    "target/release/inkcommons-gen-cli",
+    ["symlg-zip"],
+    { input: await readFile(await (await download).path()) },
+  );
+  assert.deepEqual(await readFile(await zipped.path()), nativeZip);
+  await page.selectOption("#domain", "natural-language");
+  await page.click("#go");
+  await page.waitForSelector("#go:enabled");
+  assert.ok(await page.isHidden("#symlg"));
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -260,11 +274,26 @@ try {
   assert.match(notices, /generators\/commit\/[a-f0-9]{40}/);
   assert.match(notices, /inkcommons-gen-wasm \d/);
   assert.match(notices, /serde \d/);
+  assert.match(notices, /\nzip \d/);
+  assert.match(notices, /\nroxmltree \d/);
   assert.match(notices, /UNICODE LICENSE V3/i);
   assert.match(notices, /SIL OPEN FONT LICENSE/i);
   await page.waitForSelector("math");
   await page.click("#go");
   await page.waitForSelector("#go:enabled");
+  await page.click("#select");
+  const lgDownload = page.waitForEvent("download");
+  await page.click("#symlg");
+  const single = await lgDownload;
+  assert.match(single.suggestedFilename(), /^[a-f0-9]{64}-0-0[.]lg$/);
+  const graph = await readFile(await single.path(), "utf8");
+  assert.ok(graph.includes("O, s0, "));
+  assert.ok(
+    graph
+      .split("\n")
+      .filter((l) => l.startsWith("O,"))
+      .every((l) => l.split(",").length === 4),
+  );
   assert.deepEqual(errors, []);
   const sizes = await Promise.all(
     (await readdir("dist"))
